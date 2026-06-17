@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reviews | Danny D's Delicacies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .page-hero {
+      min-height: 440px;
+      background:
+        linear-gradient(140deg, rgba(6,64,67,0.92) 0%, rgba(13,115,119,0.80) 50%, rgba(242,100,25,0.60) 100%),
+        url('https://images.unsplash.com/photo-1529543544282-ea669407fca3?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat fixed;
+      display: flex;
+      align-items: flex-end;
+      padding: 120px 24px 72px;
+    }
+    .page-hero-content { max-width: 1180px; margin: 0 auto; width: 100%; }
+    .page-hero h1 { font-family: var(--serif); font-size: clamp(2.8rem, 5.5vw, 4.5rem); font-weight: 700; color: var(--white); line-height: 1.08; }
+    .page-hero h1 em { font-style: italic; color: var(--orange-light); font-weight: 400; }
+    .page-hero p { font-size: 1.1rem; color: rgba(255,255,255,0.80); max-width: 520px; margin-top: 14px; font-weight: 300; }
+
+    /* Stats */
+    #review-stats {
+      padding: 72px 24px;
+      background: var(--teal-dark);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+
+    .stat-item { }
+
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--orange-light);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-top: 8px;
+    }
+
+    /* Reviews */
+    #reviews { padding: 100px 24px; }
+
+    .reviews-header { text-align: center; margin-bottom: 64px; }
+    .reviews-header .section-title span { color: var(--orange); }
+
+    .reviews-masonry {
+      columns: 3;
+      column-gap: 24px;
+    }
+
+    .review-card {
+      break-inside: avoid;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(13,115,119,0.07);
+      border: 1px solid rgba(13,115,119,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(13,115,119,0.14);
+    }
+
+    .review-quote {
+      font-family: var(--serif);
+      font-size: 3rem;
+      line-height: 0.8;
+      color: var(--teal-pale);
+      margin-bottom: 16px;
+    }
+
+    .review-stars { display: flex; gap: 3px; margin-bottom: 14px; }
+    .review-stars span { color: var(--orange); font-size: 1rem; }
+
+    .review-service {
+      display: inline-block;
+      background: var(--teal-pale);
+      color: var(--teal-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+
+    .review-text {
+      font-size: 0.94rem;
+      color: var(--mid);
+      line-height: 1.82;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+
+    .review-divider { width: 28px; height: 2px; background: var(--orange); border-radius: 2px; margin-bottom: 18px; }
+
+    .review-author { display: flex; align-items: center; gap: 12px; }
+
+    .review-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal-pale), var(--orange-pale));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    .review-name { font-size: 0.9rem; font-weight: 700; color: var(--dark); }
+    .review-meta { font-size: 0.78rem; color: var(--mid); margin-top: 2px; }
+
+    /* Leave a review CTA */
+    #leave-review {
+      padding: 100px 24px;
+      background: var(--orange-pale);
+      text-align: center;
+    }
+
+    #leave-review .section-title span { color: var(--orange); }
+    #leave-review .section-desc { margin: 16px auto 36px; }
+
+    /* CTA */
+    #testimonials-cta {
+      padding: 100px 24px;
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+      text-align: center;
+    }
+    #testimonials-cta .section-title { color: var(--white); margin-bottom: 16px; }
+    #testimonials-cta .section-title span { color: var(--orange-light); }
+    #testimonials-cta .section-desc { color: rgba(255,255,255,0.75); margin: 0 auto 36px; }
+
+    @media (max-width: 960px) {
+      .reviews-masonry { columns: 2; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .reviews-masonry { columns: 1; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar" class="dark-nav scrolled">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Danny D's<br><span>Delicacies</span></a>
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="menu.html">Menus</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+
+        <li><a href="contact.html" class="nav-cta">Work With Me</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="menu.html">Menus</a>
+    <a href="gallery.html">Gallery</a>
+
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <span class="section-label">Kind Words</span>
+      <h1>What Our <em>Guests</em> Say</h1>
+      <p>Real reviews from real guests — proof that food made with heart makes a difference.</p>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <section id="review-stats">
+    <div class="container">
+      <div class="stats-row">
+        <div class="stat-item reveal"><div class="stat-num">5.0</div><div class="stat-label">Average Rating</div></div>
+        <div class="stat-item reveal"><div class="stat-num">100%</div><div class="stat-label">Would Recommend</div></div>
+        <div class="stat-item reveal"><div class="stat-num">500+</div><div class="stat-label">Events Served</div></div>
+        <div class="stat-item reveal"><div class="stat-num">7+</div><div class="stat-label">Years of Excellence</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews">
+    <div class="container">
+      <div class="reviews-header reveal">
+        <span class="section-label">Testimonials</span>
+        <h2 class="section-title">Stories from <span>Our Guests</span></h2>
+      </div>
+
+      <div class="reviews-masonry">
+
+        <div class="review-card reveal">
+          <div class="review-quote">"</div>
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <div class="review-service">Drop-Off Catering</div>
+          <p class="review-text">Danny D's Delicacies was hands down the best catering service I've ever worked with. Everything was beyond delicious! My party guests were raving about the food. You can tell Chef Danielle absolutely loves what she does! Her passion and drive was easily noticeable and I will definitely be working with her again.</p>
+          <div class="review-divider"></div>
+          <div class="review-author">
+            <div class="review-avatar">J</div>
+            <div><div class="review-name">Jake</div><div class="review-meta">Private Event · NYC</div></div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-quote">"</div>
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <div class="review-service">Sweet Treats</div>
+          <p class="review-text">I just want to thank God! No seriously, I do. I am such a foodie so you just have to understand, LOL. These cupcakes are seriously too good. Thank you again for your wonderful treats and services. Your hustle is truly inspiring and a delight to watch.</p>
+          <div class="review-divider"></div>
+          <div class="review-author">
+            <div class="review-avatar">S</div>
+            <div><div class="review-name">Sascha</div><div class="review-meta">Sweet Treats Customer · NYC</div></div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-quote">"</div>
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <div class="review-service">Private Chef</div>
+          <p class="review-text">Chef Danielle cooked for our anniversary dinner and it was the most incredible evening. She arrived, set up quietly, cooked the most beautiful 4-course meal in our kitchen, and left it spotless. We felt like we were dining at a Michelin-star restaurant in the comfort of our own home.</p>
+          <div class="review-divider"></div>
+          <div class="review-author">
+            <div class="review-avatar">M</div>
+            <div><div class="review-name">Marcus & Renée</div><div class="review-meta">Anniversary Dinner · Brooklyn, NY</div></div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-quote">"</div>
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <div class="review-service">Plated Dining Experience</div>
+          <p class="review-text">We hired Danny D's Delicacies for our corporate gala and she exceeded every expectation. The presentation was stunning, the food was exquisite, and our 80 guests were absolutely wowed. Professional, reliable, and incredibly talented. We will absolutely be booking again for next year.</p>
+          <div class="review-divider"></div>
+          <div class="review-author">
+            <div class="review-avatar">T</div>
+            <div><div class="review-name">Tanya R.</div><div class="review-meta">Corporate Event · Manhattan, NY</div></div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-quote">"</div>
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <div class="review-service">Drop-Off Catering</div>
+          <p class="review-text">Ordered drop-off catering for my mother's birthday and everyone was asking me where the food was from. The mac & cheese alone had my uncle asking for the recipe! Chef Danielle made our family celebration truly special without us lifting a finger. Highly recommend!</p>
+          <div class="review-divider"></div>
+          <div class="review-author">
+            <div class="review-avatar">A</div>
+            <div><div class="review-name">Aisha K.</div><div class="review-meta">Family Birthday · Queens, NY</div></div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-quote">"</div>
+          <div class="review-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <div class="review-service">Sweet Treats</div>
+          <p class="review-text">The red velvet cupcakes for my daughter's baby shower were a hit from the moment they hit the table. Gone within 20 minutes! People were sneaking them off the table before the shower even started. Chef Danielle has a true gift. Thank you for making our day sweeter!</p>
+          <div class="review-divider"></div>
+          <div class="review-author">
+            <div class="review-avatar">D</div>
+            <div><div class="review-name">Diane T.</div><div class="review-meta">Baby Shower · The Bronx, NY</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Leave a review -->
+  <section id="leave-review">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Share Your Experience</span>
+        <h2 class="section-title">Had a Great <span>Experience?</span></h2>
+        <p class="section-desc">We'd love to hear from you! Your feedback helps us grow and helps others discover what Danny D's Delicacies is all about.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn-primary">Share Your Story</a>
+          <a href="contact.html" class="btn btn-outline">Book an Experience</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="testimonials-cta">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Join Our Happy Guests</span>
+        <h2 class="section-title">Your <span>Story</span> Starts Here</h2>
+        <p class="section-desc">Be the next guest who can't stop talking about what Chef Danielle created for their event.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn-primary">Book a Consultation</a>
+          <a href="services.html" class="btn btn-white">Explore Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">Danny D's<br><span>Delicacies</span></div>
+          <p class="footer-brand-desc">Cooking with heart and purpose. Private chef and catering rooted in love and family.</p>
+        </div>
+        <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html#dropoff">Drop-Off Catering</a></li><li><a href="services.html#privatechef">Private Chef</a></li><li><a href="services.html#plated">Plated Dining</a></li></ul></div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="about.html">About</a></li><li><a href="menu.html">Menus</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+        <div class="footer-col"><h4>Connect</h4><ul><li><a href="contact.html">Book a Consultation</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Danny D's Delicacies. All rights reserved.</p>
+        <div class="footer-bottom-links"><a href="privacy.html">Privacy</a><a href="privacy.html#terms">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+</body>
+</html>

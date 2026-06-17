@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Chef Danielle | Danny D's Delicacies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Subpage hero */
+    .page-hero {
+      min-height: 480px;
+      background:
+        linear-gradient(140deg, rgba(6,64,67,0.92) 0%, rgba(13,115,119,0.80) 55%, rgba(242,100,25,0.60) 100%),
+        url('assets/img/Danielle_chopping_food.jpg') center/cover no-repeat fixed;
+      display: flex;
+      align-items: flex-end;
+      padding: 120px 24px 72px;
+    }
+
+    .page-hero-content {
+      max-width: 1180px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .page-hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.08;
+    }
+
+    .page-hero h1 em { font-style: italic; color: var(--orange-light); font-weight: 400; }
+
+    .page-hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.80);
+      max-width: 520px;
+      margin-top: 14px;
+      font-weight: 300;
+    }
+
+    /* Main story */
+    #story { padding: 100px 24px; }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 90px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+
+    .story-img {
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+    }
+
+    .story-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .story-text .section-desc { max-width: 100%; }
+
+    .story-quote {
+      margin: 32px 0;
+      padding: 28px 32px;
+      background: var(--teal-pale);
+      border-left: 5px solid var(--teal);
+      border-radius: 0 16px 16px 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--teal-dark);
+      line-height: 1.7;
+    }
+
+    /* Values */
+    #values {
+      padding: 100px 24px;
+      background: var(--light);
+    }
+
+    .values-header { text-align: center; margin-bottom: 64px; }
+    .values-header .section-desc { margin: 16px auto 0; }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .value-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 24px rgba(13,115,119,0.07);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .value-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(13,115,119,0.14);
+    }
+
+    .value-icon {
+      width: 60px; height: 60px;
+      border-radius: 16px;
+      background: var(--orange-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .value-title {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .value-desc { font-size: 0.92rem; color: var(--mid); line-height: 1.8; }
+
+    /* Journey timeline */
+    #journey { padding: 100px 24px; }
+
+    .journey-header { text-align: center; margin-bottom: 72px; }
+
+    .timeline {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 32px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--teal), var(--orange));
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 36px;
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .timeline-dot {
+      width: 64px;
+      height: 64px;
+      min-width: 64px;
+      border-radius: 18px;
+      background: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--white);
+      z-index: 1;
+    }
+
+    .timeline-item:nth-child(even) .timeline-dot { background: var(--orange); }
+
+    .timeline-content {
+      background: var(--light);
+      border-radius: 16px;
+      padding: 24px 28px;
+      flex: 1;
+      border: 1px solid rgba(13,115,119,0.08);
+    }
+
+    .timeline-content h4 {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .timeline-content p { font-size: 0.92rem; color: var(--mid); line-height: 1.75; }
+
+    /* CTA */
+    #about-cta {
+      padding: 100px 24px;
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+      text-align: center;
+    }
+
+    #about-cta .section-title { color: var(--white); margin-bottom: 16px; }
+    #about-cta .section-title span { color: var(--orange-light); }
+    #about-cta .section-desc { color: rgba(255,255,255,0.75); margin: 0 auto 36px; }
+    .about-cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .story-grid { grid-template-columns: 1fr; gap: 48px; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar" class="dark-nav scrolled">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Danny D's<br><span>Delicacies</span></a>
+      <ul class="nav-links">
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="menu.html">Menus</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+
+        <li><a href="contact.html" class="nav-cta">Work With Me</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="menu.html">Menus</a>
+    <a href="gallery.html">Gallery</a>
+
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <span class="section-label">The Woman Behind the Kitchen</span>
+      <h1>Meet <em>Chef Danielle</em></h1>
+      <p>A story of family, food, and the unwavering passion to feed the souls of those she loves.</p>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section id="story">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-img reveal">
+          <img
+            src="assets/img/Danielle_bringing_out_dish.jpg"
+            alt="Chef Danielle Williams"
+            style="transform: scaleX(-1);"
+          />
+        </div>
+        <div class="story-text reveal">
+          <span class="section-label">Her Story</span>
+          <h2 class="section-title">Rooted in <span>Love</span> and Family</h2>
+          <p class="section-desc" style="margin-top:20px;">
+            Chef Danielle Williams — known to many simply as "Danny D" — discovered her love for cooking not in a culinary school kitchen, but in the warm, fragrant kitchens of family gatherings. Watching loved ones bring life to simple ingredients with bold flavor and heart ignited something in her that never dimmed.
+          </p>
+          <div class="story-quote">
+            "I didn't just learn to cook. I learned that food is how we say 'I love you' without words."
+          </div>
+          <p class="section-desc">
+            With over 7 years of professional culinary experience, Chef Danielle has carved out a signature style that blends the soul of Southern comfort food with the vibrant, layered flavors of Latin cuisine. The result is a culinary experience that feels both familiar and extraordinary — the kind of meal that people talk about long after the plates are cleared.
+          </p>
+          <p class="section-desc" style="margin-top:16px;">
+            Based in New York City, she now brings that same warmth and dedication to private dining experiences, bespoke catering events, and handcrafted sweet treats — all delivered with the personal touch that only Chef Danielle can provide.
+          </p>
+        </div>
+      </div>
+
+      <!-- Second block — reversed -->
+      <div class="story-grid" style="direction:rtl;">
+        <div class="story-img reveal" style="direction:ltr;">
+          <img
+            src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=85"
+            alt="Chef Danielle plating food"
+          />
+        </div>
+        <div class="story-text reveal" style="direction:ltr;">
+          <span class="section-label">The Philosophy</span>
+          <h2 class="section-title">Food is <span>Connection</span></h2>
+          <p class="section-desc" style="margin-top:20px;">
+            For Chef Danielle, cooking is never just about the food on the plate. It's about the moment of silence right before a first bite. The sound of laughter erupting around a table. The way a perfectly seasoned dish can transport you to a memory you didn't know you still had.
+          </p>
+          <p class="section-desc" style="margin-top:16px;">
+            Every event she caters, every private dinner she prepares, every sweet treat she crafts — it's all done with one intention: to move people. To make them feel something. Because that, in her own words, is her greatest pleasure and her deepest passion.
+          </p>
+          <a href="contact.html" class="btn btn-primary" style="margin-top:28px;">Work With Chef Danielle</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section id="values">
+    <div class="container">
+      <div class="values-header reveal">
+        <span class="section-label">What We Stand For</span>
+        <h2 class="section-title">Our <span>Core Values</span></h2>
+        <p class="section-desc">Everything Danny D's Delicacies does is rooted in these guiding principles.</p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal">
+          <div class="value-icon">❤️</div>
+          <div class="value-title">Cooking with Heart</div>
+          <p class="value-desc">Every dish is infused with genuine care. No shortcuts, no compromises — just food made with the same love you'd give to family.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon">🌿</div>
+          <div class="value-title">Quality Ingredients</div>
+          <p class="value-desc">We source fresh, quality ingredients for every menu. Because great food starts long before it hits the pan.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon">✨</div>
+          <div class="value-title">Creative Excellence</div>
+          <p class="value-desc">Tradition inspires, but creativity elevates. Chef Danielle continually pushes the boundaries of flavor, presentation, and experience.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon">🤝</div>
+          <div class="value-title">Personal Touch</div>
+          <p class="value-desc">No two events are the same. Every experience is tailored specifically to you — your tastes, your guests, your moment.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon">👨‍👩‍👧</div>
+          <div class="value-title">Community & Family</div>
+          <p class="value-desc">Rooted in family legacy, we believe food is the most powerful way to build community and create lasting memories.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon">🏆</div>
+          <div class="value-title">Uncompromising Standards</div>
+          <p class="value-desc">From the first consultation to the last dish served, the standard never wavers. Your experience deserves nothing less than exceptional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey">
+    <div class="container">
+      <div class="journey-header reveal">
+        <span class="section-label">The Journey</span>
+        <h2 class="section-title">From Kitchen <span>to Career</span></h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot">Early</div>
+          <div class="timeline-content">
+            <h4>A Love Ignited at Home</h4>
+            <p>Growing up surrounded by family cooks, Danielle fell in love with the way food brought everyone to the same table — regardless of differences or distances.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot">2017</div>
+          <div class="timeline-content">
+            <h4>Turning Passion into Purpose</h4>
+            <p>Chef Danielle began formally developing her culinary craft, training in both Southern comfort and Latin cooking traditions to build her distinctive, cross-cultural style.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot">2019</div>
+          <div class="timeline-content">
+            <h4>Launching Danny D's Delicacies</h4>
+            <p>She launched her private chef and catering business in New York City, quickly earning a reputation for exceptional food and even more exceptional service.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot">2022</div>
+          <div class="timeline-content">
+            <h4>Expanding the Sweet Side</h4>
+            <p>The sweet treats line grew into its own beloved offering — cupcakes, baked goods, and custom desserts that became as famous as her savory dishes.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot">Now</div>
+          <div class="timeline-content">
+            <h4>Cooking with Heart, Every Day</h4>
+            <p>Chef Danielle continues to grow Danny D's Delicacies across NYC, bringing her signature warmth, creativity, and culinary excellence to every event she touches.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="about-cta">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Let's Create Something Together</span>
+        <h2 class="section-title">Ready to Experience <span>the Difference?</span></h2>
+        <p class="section-desc">Chef Danielle would love to bring her passion for food to your next gathering, celebration, or private event.</p>
+        <div class="about-cta-actions">
+          <a href="contact.html" class="btn btn-primary">Book a Consultation</a>
+          <a href="services.html" class="btn btn-white">View Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">Danny D's<br><span>Delicacies</span></div>
+          <p class="footer-brand-desc">Cooking with heart and purpose. Private chef and catering services rooted in love, family, and food.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Drop-Off Catering</a></li><li><a href="services.html">Private Chef</a></li><li><a href="services.html">Plated Dining</a></li></ul></div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="about.html">About</a></li><li><a href="menu.html">Menus</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+        <div class="footer-col"><h4>Connect</h4><ul><li><a href="contact.html">Book a Consultation</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Danny D's Delicacies · Chef Danielle Williams. All rights reserved.</p>
+        <div class="footer-bottom-links"><a href="privacy.html">Privacy</a><a href="privacy.html#terms">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | Danny D's Delicacies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .page-hero {
+      min-height: 440px;
+      background:
+        linear-gradient(140deg, rgba(6,64,67,0.92) 0%, rgba(13,115,119,0.80) 55%, rgba(242,100,25,0.60) 100%),
+        url('https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat fixed;
+      display: flex;
+      align-items: flex-end;
+      padding: 120px 24px 72px;
+    }
+    .page-hero-content { max-width: 1180px; margin: 0 auto; width: 100%; }
+    .page-hero h1 { font-family: var(--serif); font-size: clamp(2.8rem, 5.5vw, 4.5rem); font-weight: 700; color: var(--white); line-height: 1.08; }
+    .page-hero h1 em { font-style: italic; color: var(--orange-light); font-weight: 400; }
+    .page-hero p { font-size: 1.1rem; color: rgba(255,255,255,0.80); max-width: 540px; margin-top: 14px; font-weight: 300; }
+
+    /* Service blocks */
+    .service-block { padding: 100px 24px; }
+    .service-block:nth-child(even) { background: var(--light); }
+
+    .svc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 90px;
+      align-items: center;
+    }
+
+    .svc-grid.reversed { direction: rtl; }
+    .svc-grid.reversed > * { direction: ltr; }
+
+    .svc-img {
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .svc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+    .svc-img:hover img { transform: scale(1.04); }
+
+    .svc-content { }
+    .svc-content .section-desc { max-width: 100%; }
+
+    .svc-includes {
+      margin: 28px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .svc-include-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--mid);
+    }
+
+    .svc-include-item::before {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .svc-tag {
+      display: inline-block;
+      background: var(--teal-pale);
+      color: var(--teal-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+
+    /* Sweet treats */
+    .treats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+
+    .treat-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(242,100,25,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .treat-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(242,100,25,0.14); }
+
+    .treat-img {
+      height: 180px;
+      overflow: hidden;
+    }
+    .treat-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .treat-body { padding: 20px; }
+    .treat-name { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+    .treat-desc { font-size: 0.85rem; color: var(--mid); line-height: 1.7; }
+
+    /* FAQ */
+    #faq { padding: 100px 24px; background: var(--light); }
+
+    .faq-header { text-align: center; margin-bottom: 56px; }
+
+    .faq-list { max-width: 760px; margin: 0 auto; }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(13,115,119,0.12);
+      padding: 24px 0;
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark);
+      user-select: none;
+    }
+
+    .faq-icon {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--teal-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--teal);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+      font-size: 0.95rem;
+      color: var(--mid);
+      line-height: 1.8;
+    }
+
+    .faq-item.open .faq-answer { max-height: 300px; padding-top: 16px; }
+
+    /* CTA */
+    #services-cta {
+      padding: 100px 24px;
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+      text-align: center;
+    }
+    #services-cta .section-title { color: var(--white); margin-bottom: 16px; }
+    #services-cta .section-title span { color: var(--orange-light); }
+    #services-cta .section-desc { color: rgba(255,255,255,0.75); margin: 0 auto 36px; }
+
+    @media (max-width: 960px) {
+      .svc-grid, .svc-grid.reversed { grid-template-columns: 1fr; gap: 48px; direction: ltr; }
+      .treats-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .treats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar" class="dark-nav scrolled">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Danny D's<br><span>Delicacies</span></a>
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="menu.html">Menus</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+
+        <li><a href="contact.html" class="nav-cta">Work With Me</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="menu.html">Menus</a>
+    <a href="gallery.html">Gallery</a>
+
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <span class="section-label">What We Offer</span>
+      <h1>Culinary <em>Experiences</em><br>Crafted for You</h1>
+      <p>Every service is delivered with the same love, quality, and personal touch that defines Danny D's Delicacies.</p>
+    </div>
+  </div>
+
+  <!-- DROP-OFF CATERING -->
+  <section class="service-block" id="dropoff">
+    <div class="container">
+      <div class="svc-grid">
+        <div class="svc-img reveal">
+          <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=85" alt="Drop-Off Catering" />
+        </div>
+        <div class="svc-content reveal">
+          <div class="svc-tag">Service 01</div>
+          <span class="section-label">Convenient & Delicious</span>
+          <h2 class="section-title">Drop-Off <span>Catering</span></h2>
+          <p class="section-desc" style="margin-top:16px;">
+            Perfect for meetings, parties, or casual gatherings, our drop-off catering service delivers fresh, flavorful dishes right to your door — ready to serve and enjoy. Each menu is thoughtfully prepared and packaged for convenience without compromising taste or presentation.
+          </p>
+          <p class="section-desc" style="margin-top:12px;">
+            All you have to do is set the table and dig in!
+          </p>
+          <div class="svc-includes">
+            <div class="svc-include-item">Custom menu consultation</div>
+            <div class="svc-include-item">Fresh, same-day preparation</div>
+            <div class="svc-include-item">Professional packaging & labeling</div>
+            <div class="svc-include-item">Serving instructions included</div>
+            <div class="svc-include-item">Dietary accommodations available</div>
+          </div>
+          <a href="contact.html" class="btn btn-primary">Book Drop-Off Catering</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVATE CHEF -->
+  <section class="service-block" id="privatechef">
+    <div class="container">
+      <div class="svc-grid reversed">
+        <div class="svc-img reveal">
+          <img src="assets/img/Danielle_cooking salmon_.jpg" alt="Private Chef" />
+        </div>
+        <div class="svc-content reveal">
+          <div class="svc-tag">Service 02</div>
+          <span class="section-label">Intimate & Exclusive</span>
+          <h2 class="section-title">Private <span>Chef</span></h2>
+          <p class="section-desc" style="margin-top:16px;">
+            Enjoy an intimate dining experience curated exclusively for you and your guests. Chef Danielle brings the restaurant to your home — preparing, cooking, and serving a custom multi-course meal right in your kitchen.
+          </p>
+          <p class="section-desc" style="margin-top:12px;">
+            Whether it's a romantic dinner, family celebration, or private gathering, every dish is made with fresh ingredients, bold flavors, and a personal touch that makes your evening unforgettable.
+          </p>
+          <div class="svc-includes">
+            <div class="svc-include-item">In-home cooking by Chef Danielle</div>
+            <div class="svc-include-item">Custom multi-course menu design</div>
+            <div class="svc-include-item">Grocery sourcing & prep included</div>
+            <div class="svc-include-item">Table-side service & plating</div>
+            <div class="svc-include-item">Kitchen cleanup after service</div>
+          </div>
+          <a href="contact.html" class="btn btn-primary">Book a Private Chef Experience</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATED DINING -->
+  <section class="service-block" id="plated">
+    <div class="container">
+      <div class="svc-grid">
+        <div class="svc-img reveal">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=85" alt="Plated Dining" />
+        </div>
+        <div class="svc-content reveal">
+          <div class="svc-tag">Service 03</div>
+          <span class="section-label">Elevated & Sophisticated</span>
+          <h2 class="section-title">Plated Dining <span>Experience</span></h2>
+          <p class="section-desc" style="margin-top:16px;">
+            Elevate your event with a truly unforgettable dining experience. Our Plated Dining Experience brings together gourmet cuisine, elegant presentation, and impeccable on-site service.
+          </p>
+          <p class="section-desc" style="margin-top:12px;">
+            Each course is thoughtfully crafted and beautifully plated, delivering a seamless balance of flavor, style, and sophistication. Perfect for weddings, corporate dinners, or any special occasion that calls for a refined and memorable touch.
+          </p>
+          <div class="svc-includes">
+            <div class="svc-include-item">Multi-course gourmet menu</div>
+            <div class="svc-include-item">Elegant, restaurant-quality plating</div>
+            <div class="svc-include-item">Full on-site service team</div>
+            <div class="svc-include-item">Event setup & breakdown</div>
+            <div class="svc-include-item">Suitable for weddings, galas & corporate events</div>
+          </div>
+          <a href="contact.html" class="btn btn-primary">Book Plated Dining</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SWEET TREATS -->
+  <section class="service-block" id="treats" style="background:var(--orange-pale);">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:16px;" class="reveal">
+        <span class="section-label">Sweet Indulgence</span>
+        <h2 class="section-title">Sweet Treats <span>&</span> Baked Goods</h2>
+        <p class="section-desc" style="margin:16px auto 0;">
+          Handcrafted with love, our sweet treats are the perfect finishing touch — or the main event. From cupcakes to custom dessert spreads, every bite is made to impress.
+        </p>
+      </div>
+      <div class="treats-grid">
+        <div class="treat-card reveal">
+          <div class="treat-img">
+            <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=600&q=80" alt="Cupcakes" />
+          </div>
+          <div class="treat-body">
+            <div class="treat-name">Signature Cupcakes</div>
+            <p class="treat-desc">Moist, flavorful, and beautifully decorated. Available in seasonal and custom flavors.</p>
+          </div>
+        </div>
+        <div class="treat-card reveal">
+          <div class="treat-img">
+            <img src="https://images.unsplash.com/photo-1464195244916-405fa0a82545?auto=format&fit=crop&w=600&q=80" alt="Custom Cake" />
+          </div>
+          <div class="treat-body">
+            <div class="treat-name">Custom Cakes</div>
+            <p class="treat-desc">Celebration cakes designed and baked from scratch for your most special moments.</p>
+          </div>
+        </div>
+        <div class="treat-card reveal">
+          <div class="treat-img">
+            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80" alt="Dessert Spread" />
+          </div>
+          <div class="treat-body">
+            <div class="treat-name">Dessert Spreads</div>
+            <p class="treat-desc">Curated tables of assorted sweets for events — a visual and edible experience.</p>
+          </div>
+        </div>
+        <div class="treat-card reveal">
+          <div class="treat-img">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Baked Goods" />
+          </div>
+          <div class="treat-body">
+            <div class="treat-name">Artisan Baked Goods</div>
+            <p class="treat-desc">Breads, cookies, and pastries baked fresh with quality ingredients and bold flavor.</p>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:48px;">
+        <a href="contact.html" class="btn btn-primary">Order Sweet Treats</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="faq-header reveal">
+        <span class="section-label">Common Questions</span>
+        <h2 class="section-title">Frequently <span>Asked</span></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <div class="faq-question">How far in advance should I book? <div class="faq-icon">+</div></div>
+          <div class="faq-answer">We recommend booking at least 2–4 weeks in advance for catering and private chef services, and 1–2 weeks for sweet treats. For large events like weddings, 2–3 months is ideal to ensure availability and proper planning.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question">Do you accommodate dietary restrictions? <div class="faq-icon">+</div></div>
+          <div class="faq-answer">Absolutely. We accommodate a wide range of dietary needs including vegetarian, vegan, gluten-free, dairy-free, and allergies. Please communicate your needs during your consultation and we'll craft a menu that works for everyone.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question">What areas do you serve? <div class="faq-icon">+</div></div>
+          <div class="faq-answer">We are based in New York City and serve the greater NYC metro area including Brooklyn, Queens, Manhattan, The Bronx, and surrounding New Jersey and Connecticut locations. Travel fees may apply for locations beyond our standard range.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question">How are menus customized? <div class="faq-icon">+</div></div>
+          <div class="faq-answer">Every menu is built around you. During your consultation, Chef Danielle will discuss your preferences, the nature of your event, guest count, and any dietary needs. She'll then craft a personalized menu for your approval before the event.</div>
+        </div>
+        <div class="faq-item reveal">
+          <div class="faq-question">What is your cancellation policy? <div class="faq-icon">+</div></div>
+          <div class="faq-answer">Cancellation policies vary by service type and event size. This will be clearly outlined in your service agreement. We understand that plans can change — please contact us as early as possible if you need to adjust your booking.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="services-cta">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Ready to Get Started?</span>
+        <h2 class="section-title">Let's Plan Your <span>Perfect Experience</span></h2>
+        <p class="section-desc">Fill out our inquiry form and Chef Danielle will be in touch within 24–72 hours to begin crafting your custom experience.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn-primary">Send an Inquiry</a>
+          <a href="menu.html" class="btn btn-white">View Menus</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">Danny D's<br><span>Delicacies</span></div>
+          <p class="footer-brand-desc">Cooking with heart and purpose. Private chef and catering services rooted in love, family, and food.</p>
+        </div>
+        <div class="footer-col"><h4>Services</h4><ul><li><a href="#dropoff">Drop-Off Catering</a></li><li><a href="#privatechef">Private Chef</a></li><li><a href="#plated">Plated Dining</a></li><li><a href="#treats">Sweet Treats</a></li></ul></div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="about.html">About</a></li><li><a href="menu.html">Menus</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+        <div class="footer-col"><h4>Connect</h4><ul><li><a href="contact.html">Book a Consultation</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Danny D's Delicacies. All rights reserved.</p>
+        <div class="footer-bottom-links"><a href="privacy.html">Privacy</a><a href="privacy.html#terms">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script>
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        item.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

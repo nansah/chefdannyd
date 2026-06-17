@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menus | Danny D's Delicacies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .page-hero {
+      min-height: 440px;
+      background:
+        linear-gradient(140deg, rgba(6,64,67,0.92) 0%, rgba(13,115,119,0.80) 50%, rgba(242,100,25,0.60) 100%),
+        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat fixed;
+      display: flex;
+      align-items: flex-end;
+      padding: 120px 24px 72px;
+    }
+    .page-hero-content { max-width: 1180px; margin: 0 auto; width: 100%; }
+    .page-hero h1 { font-family: var(--serif); font-size: clamp(2.8rem, 5.5vw, 4.5rem); font-weight: 700; color: var(--white); line-height: 1.08; }
+    .page-hero h1 em { font-style: italic; color: var(--orange-light); font-weight: 400; }
+    .page-hero p { font-size: 1.1rem; color: rgba(255,255,255,0.80); max-width: 520px; margin-top: 14px; font-weight: 300; }
+
+    /* Intro */
+    #menu-intro { padding: 80px 24px 48px; text-align: center; }
+    #menu-intro .section-desc { margin: 16px auto 0; }
+
+    /* Canva embed section */
+    #menu-embed {
+      padding: 0 24px 100px;
+    }
+
+    .canva-frame-wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 72px rgba(13,115,119,0.18);
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-top: 85%;
+      background: #fff;
+    }
+
+    .canva-frame-wrap iframe {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .canva-fallback {
+      display: none;
+      padding: 48px 32px;
+      text-align: center;
+    }
+
+    /* Note banner */
+    .menu-note {
+      max-width: 960px;
+      margin: 32px auto 0;
+      background: var(--teal-pale);
+      border: 1px solid rgba(13,115,119,0.15);
+      border-radius: 14px;
+      padding: 20px 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--teal-dark);
+    }
+
+    .menu-note-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+
+    /* Menu highlights */
+    #menu-highlights { padding: 100px 24px; background: var(--light); }
+    .highlights-header { text-align: center; margin-bottom: 64px; }
+
+    .highlights-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .highlight-col {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 36px 28px;
+      box-shadow: 0 4px 24px rgba(13,115,119,0.07);
+    }
+
+    .highlight-col-title {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--teal-pale);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .highlight-col-title span { font-size: 1.4rem; }
+
+    .menu-item-list { list-style: none; }
+
+    .menu-item-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 12px 0;
+      border-bottom: 1px dashed rgba(13,115,119,0.10);
+      font-size: 0.92rem;
+      color: var(--mid);
+    }
+
+    .menu-item-list li:last-child { border-bottom: none; }
+
+    .item-name { font-weight: 500; color: var(--dark); flex: 1; margin-right: 12px; }
+    .item-note { font-size: 0.8rem; font-style: italic; color: var(--mid); }
+
+    /* Custom menu CTA */
+    #custom-menu {
+      padding: 100px 24px;
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+      text-align: center;
+    }
+    #custom-menu .section-title { color: var(--white); margin-bottom: 16px; }
+    #custom-menu .section-title span { color: var(--orange-light); }
+    #custom-menu .section-desc { color: rgba(255,255,255,0.75); margin: 0 auto 36px; }
+
+    @media (max-width: 960px) {
+      .highlights-cols { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar" class="dark-nav scrolled">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Danny D's<br><span>Delicacies</span></a>
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="menu.html" class="active">Menus</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+
+        <li><a href="contact.html" class="nav-cta">Work With Me</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="menu.html">Menus</a>
+    <a href="gallery.html">Gallery</a>
+
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <span class="section-label">The Menu</span>
+      <h1>Our <em>Menus</em><br>& Offerings</h1>
+      <p>Each menu is a reflection of fresh ingredients, bold flavors, and a personal touch that makes every dish memorable.</p>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section id="menu-intro">
+    <div class="container reveal">
+      <span class="section-label">Browse Our Menus</span>
+      <h2 class="section-title">Crafted with <span>Care</span></h2>
+      <p class="section-desc">
+        Below you'll find our current menus. All menus are fully customizable — every event is unique and your menu should be too. Contact us to build your perfect menu from scratch.
+      </p>
+    </div>
+  </section>
+
+  <!-- CANVA EMBED -->
+  <section id="menu-embed">
+    <div class="container">
+      <div class="canva-frame-wrap reveal">
+        <iframe
+          src="https://www.canva.com/design/DAG1hQBjlFI/wP4VZbHweHBGyS-M3cFn9Q/view?embed"
+          allowfullscreen="allowfullscreen"
+          allow="fullscreen"
+          loading="lazy"
+          title="Danny D's Delicacies Menu"
+        ></iframe>
+      </div>
+      <div class="menu-note reveal">
+        <div class="menu-note-icon">💡</div>
+        <div>
+          <strong>Note:</strong> Your menu will be crafted specifically for your event, preferences, and dietary needs. <a href="contact.html" style="color:var(--teal);font-weight:600;">Reach out</a> to start building yours today.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU HIGHLIGHTS -->
+  <section id="menu-highlights">
+    <div class="container">
+      <div class="highlights-header reveal">
+        <span class="section-label">Popular Offerings</span>
+        <h2 class="section-title">Menu <span>Highlights</span></h2>
+        <p class="section-desc" style="margin:16px auto 0;">A taste of what Chef Danielle loves to create — bold, soulful, and always made with love.</p>
+      </div>
+      <div class="highlights-cols">
+
+        <div class="highlight-col reveal">
+          <div class="highlight-col-title"><span>🍗</span> Southern Comfort</div>
+          <ul class="menu-item-list">
+            <li><span class="item-name">Smothered Pork Chops</span><span class="item-note">family style</span></li>
+            <li><span class="item-name">Honey Butter Fried Chicken</span><span class="item-note">house favorite</span></li>
+            <li><span class="item-name">Southern Mac & Cheese</span><span class="item-note">baked, 4-cheese</span></li>
+            <li><span class="item-name">Candied Yams</span><span class="item-note">spiced brown sugar</span></li>
+            <li><span class="item-name">Collard Greens</span><span class="item-note">slow-cooked</span></li>
+            <li><span class="item-name">Cornbread</span><span class="item-note">homemade, cast iron</span></li>
+          </ul>
+        </div>
+
+        <div class="highlight-col reveal">
+          <div class="highlight-col-title"><span>🌮</span> Latin Fusion</div>
+          <ul class="menu-item-list">
+            <li><span class="item-name">Pernil (Slow-Roasted Pork)</span><span class="item-note">crispy skin</span></li>
+            <li><span class="item-name">Arroz con Pollo</span><span class="item-note">saffron rice</span></li>
+            <li><span class="item-name">Tostones & Mojo Sauce</span><span class="item-note">fried plantain</span></li>
+            <li><span class="item-name">Black Bean Sofrito</span><span class="item-note">slow-simmered</span></li>
+            <li><span class="item-name">Ceviche Bites</span><span class="item-note">fresh citrus cure</span></li>
+            <li><span class="item-name">Picadillo Stuffed Peppers</span><span class="item-note">signature dish</span></li>
+          </ul>
+        </div>
+
+        <div class="highlight-col reveal">
+          <div class="highlight-col-title"><span>🎂</span> Sweet Treats</div>
+          <ul class="menu-item-list">
+            <li><span class="item-name">Signature Cupcakes</span><span class="item-note">seasonal flavors</span></li>
+            <li><span class="item-name">Red Velvet Cake</span><span class="item-note">cream cheese frosting</span></li>
+            <li><span class="item-name">Tres Leches Cake</span><span class="item-note">light & airy</span></li>
+            <li><span class="item-name">Brown Butter Cookies</span><span class="item-note">salted caramel</span></li>
+            <li><span class="item-name">Rum Cake</span><span class="item-note">Caribbean inspired</span></li>
+            <li><span class="item-name">Mini Dessert Assortment</span><span class="item-note">event perfect</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM CTA -->
+  <section id="custom-menu">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Your Menu, Your Way</span>
+        <h2 class="section-title">Let's Build Your <span>Custom Menu</span></h2>
+        <p class="section-desc">Every palate is different. Every event is unique. Let Chef Danielle craft a menu that's made entirely for you and your guests.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn-primary">Request a Custom Menu</a>
+          <a href="services.html" class="btn btn-white">View All Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">Danny D's<br><span>Delicacies</span></div>
+          <p class="footer-brand-desc">Cooking with heart and purpose. Private chef and catering rooted in love and family.</p>
+        </div>
+        <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html#dropoff">Drop-Off Catering</a></li><li><a href="services.html#privatechef">Private Chef</a></li><li><a href="services.html#plated">Plated Dining</a></li></ul></div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="about.html">About</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="testimonials.html">Reviews</a></li></ul></div>
+        <div class="footer-col"><h4>Connect</h4><ul><li><a href="contact.html">Book a Consultation</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Danny D's Delicacies. All rights reserved.</p>
+        <div class="footer-bottom-links"><a href="privacy.html">Privacy</a><a href="privacy.html#terms">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+</body>
+</html>

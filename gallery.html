@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery | Danny D's Delicacies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .page-hero {
+      min-height: 440px;
+      background:
+        linear-gradient(140deg, rgba(6,64,67,0.92) 0%, rgba(13,115,119,0.80) 50%, rgba(242,100,25,0.60) 100%),
+        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat fixed;
+      display: flex;
+      align-items: flex-end;
+      padding: 120px 24px 72px;
+    }
+    .page-hero-content { max-width: 1180px; margin: 0 auto; width: 100%; }
+    .page-hero h1 { font-family: var(--serif); font-size: clamp(2.8rem, 5.5vw, 4.5rem); font-weight: 700; color: var(--white); line-height: 1.08; }
+    .page-hero h1 em { font-style: italic; color: var(--orange-light); font-weight: 400; }
+    .page-hero p { font-size: 1.1rem; color: rgba(255,255,255,0.80); max-width: 520px; margin-top: 14px; font-weight: 300; }
+
+    /* Filter bar */
+    #gallery-section { padding: 80px 24px 100px; }
+
+    .filter-bar {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+
+    .filter-btn {
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: 2px solid rgba(13,115,119,0.15);
+      background: var(--white);
+      color: var(--mid);
+      transition: all 0.25s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--teal);
+      color: var(--white);
+      border-color: var(--teal);
+    }
+
+    /* Masonry grid */
+    .gallery-grid {
+      columns: 3;
+      column-gap: 20px;
+    }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 20px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6,64,67,0.80) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.35s;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-caption {
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .gallery-cat {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange-light);
+      margin-bottom: 4px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6,64,67,0.96);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 16px;
+      object-fit: contain;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      background: rgba(255,255,255,0.12);
+      border: none;
+      border-radius: 50%;
+      width: 48px; height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: white;
+      font-size: 1.3rem;
+      transition: background 0.2s;
+    }
+
+    .lightbox-close:hover { background: var(--orange); }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.10);
+      border: none;
+      border-radius: 50%;
+      width: 52px; height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: white;
+      font-size: 1.4rem;
+      transition: background 0.2s;
+    }
+
+    .lightbox-nav:hover { background: var(--orange); }
+    .lightbox-prev { left: 20px; }
+    .lightbox-next { right: 20px; }
+
+    /* CTA */
+    #gallery-cta {
+      padding: 100px 24px;
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+      text-align: center;
+    }
+    #gallery-cta .section-title { color: var(--white); margin-bottom: 16px; }
+    #gallery-cta .section-title span { color: var(--orange-light); }
+    #gallery-cta .section-desc { color: rgba(255,255,255,0.75); margin: 0 auto 36px; }
+
+    @media (max-width: 900px) { .gallery-grid { columns: 2; } }
+    @media (max-width: 560px) { .gallery-grid { columns: 1; } }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar" class="dark-nav scrolled">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Danny D's<br><span>Delicacies</span></a>
+      <ul class="nav-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="menu.html">Menus</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+
+        <li><a href="contact.html" class="nav-cta">Work With Me</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="menu.html">Menus</a>
+    <a href="gallery.html">Gallery</a>
+
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <span class="section-label">Behind the Kitchen</span>
+      <h1>A Feast for <em>the Eyes</em></h1>
+      <p>Every dish is a work of art. Here's a look at the flavors, events, and moments that define Danny D's Delicacies.</p>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <section id="gallery-section">
+    <div class="container">
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="catering">Catering</button>
+        <button class="filter-btn" data-filter="private">Private Chef</button>
+        <button class="filter-btn" data-filter="treats">Sweet Treats</button>
+        <button class="filter-btn" data-filter="events">Events</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+
+        <div class="gallery-item" data-cat="catering">
+          <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=700&q=80" alt="Catering spread" />
+          <div class="gallery-overlay">
+            <div><div class="gallery-cat">Catering</div><div class="gallery-caption">Southern Comfort Spread</div></div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-cat="private">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=80" alt="Plated dish" />
+          <div class="gallery-overlay">
+            <div><div class="gallery-cat">Private Chef</div><div class="gallery-caption">Plated Fine Dining</div></div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-cat="treats">
+          <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=700&q=80" alt="Cupcakes" />
+          <div class="gallery-overlay">
+            <div><div class="gallery-cat">Sweet Treats</div><div class="gallery-caption">Signature Cupcakes</div></div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-cat="private">
+          <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=700&q=80" alt="Chef cooking" />
+          <div class="gallery-overlay">
+            <div><div class="gallery-cat">Private Chef</div><div class="gallery-caption">Chef at Work</div></div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-cat="catering">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=80" alt="Food plating" />
+          <div class="gallery-overlay">
+            <div><div class="gallery-cat">Catering</div><div class="gallery-caption">Latin Fusion Plate</div></div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-cat="events">
+          <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=700&q=80" alt="Event table" />
+          <div class="gallery-overlay">
+            <div><div class="gallery-cat">Events</div><div class="gallery-caption">Elegant Table Setting</div></div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-cat="treats">
+          <img src="https://images.unsplash.com/photo-1464195244916-405fa0a82545?auto=format&fit=crop&w=700&q=80" alt="Custom cake" />
+          <div class="gallery-overlay">
+            <div><div class="gallery-cat">Sweet Treats</div><div class="gallery-caption">Custom Celebration Cake</div></div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-cat="catering">
+          <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=700&q=80" alt="Prep work" />
+          <div class="gallery-overlay">
+            <div><div class="gallery-cat">Catering</div><div class="gallery-caption">Fresh Ingredient Prep</div></div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-cat="events">
+          <img src="https://images.unsplash.com/photo-1529543544282-ea669407fca3?auto=format&fit=crop&w=700&q=80" alt="Private dinner" />
+          <div class="gallery-overlay">
+            <div><div class="gallery-cat">Events</div><div class="gallery-caption">Intimate Private Dinner</div></div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-cat="treats">
+          <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=700&q=80" alt="Dessert table" />
+          <div class="gallery-overlay">
+            <div><div class="gallery-cat">Sweet Treats</div><div class="gallery-caption">Dessert Spread</div></div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-cat="private">
+          <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&fit=crop&w=700&q=80" alt="Gourmet dish" />
+          <div class="gallery-overlay">
+            <div><div class="gallery-cat">Private Chef</div><div class="gallery-caption">Gourmet Multi-Course</div></div>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-cat="events">
+          <img src="https://images.unsplash.com/photo-1530062845289-9109b2c9c868?auto=format&fit=crop&w=700&q=80" alt="Buffet setup" />
+          <div class="gallery-overlay">
+            <div><div class="gallery-cat">Events</div><div class="gallery-caption">Wedding Buffet Setup</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lbClose">✕</button>
+    <button class="lightbox-nav lightbox-prev" id="lbPrev">‹</button>
+    <img class="lightbox-img" id="lbImg" src="" alt="" />
+    <button class="lightbox-nav lightbox-next" id="lbNext">›</button>
+  </div>
+
+  <!-- CTA -->
+  <section id="gallery-cta">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">Like What You See?</span>
+        <h2 class="section-title">Let's Create Your <span>Moment</span></h2>
+        <p class="section-desc">Every photo tells a story. Let Chef Danielle create the next beautiful chapter for your event.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn-primary">Book a Consultation</a>
+          <a href="services.html" class="btn btn-white">Explore Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">Danny D's<br><span>Delicacies</span></div>
+          <p class="footer-brand-desc">Cooking with heart and purpose. Private chef and catering rooted in love and family.</p>
+        </div>
+        <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html#dropoff">Drop-Off Catering</a></li><li><a href="services.html#privatechef">Private Chef</a></li><li><a href="services.html#plated">Plated Dining</a></li></ul></div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="about.html">About</a></li><li><a href="menu.html">Menus</a></li><li><a href="testimonials.html">Reviews</a></li></ul></div>
+        <div class="footer-col"><h4>Connect</h4><ul><li><a href="contact.html">Book a Consultation</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Danny D's Delicacies. All rights reserved.</p>
+        <div class="footer-bottom-links"><a href="privacy.html">Privacy</a><a href="privacy.html#terms">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script>
+    // Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.gallery-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        items.forEach(item => {
+          item.style.display = (filter === 'all' || item.dataset.cat === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbClose = document.getElementById('lbClose');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
+    let currentIdx = 0;
+    let visibleItems = [];
+
+    items.forEach((item, i) => {
+      item.addEventListener('click', () => {
+        visibleItems = [...items].filter(el => el.style.display !== 'none');
+        currentIdx = visibleItems.indexOf(item);
+        openLightbox(currentIdx);
+      });
+    });
+
+    function openLightbox(idx) {
+      lbImg.src = visibleItems[idx].querySelector('img').src;
+      lbImg.alt = visibleItems[idx].querySelector('img').alt;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    lbClose.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    lbPrev.addEventListener('click', () => {
+      currentIdx = (currentIdx - 1 + visibleItems.length) % visibleItems.length;
+      openLightbox(currentIdx);
+    });
+
+    lbNext.addEventListener('click', () => {
+      currentIdx = (currentIdx + 1) % visibleItems.length;
+      openLightbox(currentIdx);
+    });
+
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') { lightbox.classList.remove('open'); document.body.style.overflow = ''; }
+      if (e.key === 'ArrowLeft') { currentIdx = (currentIdx - 1 + visibleItems.length) % visibleItems.length; openLightbox(currentIdx); }
+      if (e.key === 'ArrowRight') { currentIdx = (currentIdx + 1) % visibleItems.length; openLightbox(currentIdx); }
+    });
+  </script>
+</body>
+</html>
